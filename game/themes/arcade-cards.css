@@ -1,0 +1,169 @@
+/* Arcade theme, part 2: property card (tap a city), "your properties" set collection, dropdowns.
+   Loaded after arcade.css. */
+
+/* ======================= property card ======================= */
+.tile-card {
+  width: min(40cqw, 94%); font-family: var(--font-ui); font-weight: 700; font-size: 1.85cqw;
+  background: linear-gradient(180deg, #22338a, #17236a) !important; border: .4cqw solid var(--ink) !important; border-radius: 2.2cqw;
+  box-shadow: inset 0 0 0 .2cqw rgba(255, 255, 255, .08), 0 .9cqw 0 rgba(5, 8, 30, .65) !important; overflow: visible;
+  animation: popIn .28s cubic-bezier(.3, 1.6, .5, 1);
+}
+.tile-card header {
+  position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.4cqw;
+  padding: 1.4cqw 5cqw 1.4cqw 1.6cqw; border-radius: 1.8cqw 1.8cqw 0 0;
+  background: var(--g, #2a3a85) !important; border-bottom: .4cqw solid var(--ink); color: var(--hink, #fff);
+  box-shadow: inset 0 .35cqw 0 rgba(255, 255, 255, .35), inset 0 -.5cqw 0 rgba(0, 0, 0, .15);
+}
+.tile-card header .emblem {
+  grid-row: span 2; width: 6cqw; height: 6cqw; border-radius: 50%; display: grid; place-items: center; font-size: 3.4cqw; line-height: 1;
+  background: var(--ib, #16245e); border: .35cqw solid var(--ink); box-shadow: inset 0 .3cqw 0 rgba(255, 255, 255, .25), 0 .35cqw 0 var(--ink);
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+.tile-card header h4 {
+  font-family: var(--font-game); font-weight: 400; font-size: 3.4cqw; line-height: 1; letter-spacing: .1cqw; text-transform: uppercase;
+  color: #fff; text-shadow: 0 .3cqw 0 var(--ink), 0 0 .2cqw var(--ink); margin: 0;
+}
+.tile-card header small {
+  justify-self: start; display: inline-flex; align-items: center; gap: .6cqw; margin-top: .5cqw; padding: .2cqw .9cqw .2cqw .3cqw;
+  font-family: var(--font-ui); font-weight: 900; font-size: 1.45cqw; letter-spacing: .1cqw; text-transform: uppercase;
+  color: #fff; background: rgba(10, 15, 44, .55); border-radius: 999px;
+}
+.tile-card .close {
+  top: -1.2cqw; right: -1.2cqw; width: 4cqw; height: 4cqw; font-size: 1.8cqw; color: #fff; background: var(--c-red);
+  border: .3cqw solid var(--ink); border-radius: 50%; box-shadow: inset 0 .25cqw 0 rgba(255, 255, 255, .35), 0 .3cqw 0 var(--ink); z-index: 2;
+}
+.tile-card .close:hover { filter: brightness(1.1); }
+.tile-card table { margin: 1cqw 1.4cqw .4cqw; width: calc(100% - 2.8cqw); border-collapse: separate; border-spacing: 0 .35cqw; }
+.tile-card td { padding: .45cqw 1.1cqw; border: 0 !important; background: rgba(8, 14, 48, .55); color: #dfe7ff; }
+.tile-card td:first-child { border-radius: 1cqw 0 0 1cqw; font-weight: 800; }
+.tile-card td:last-child {
+  border-radius: 0 1cqw 1cqw 0; text-align: right; font-family: var(--font-game); font-weight: 400; font-size: 1.05em; color: #ffe27a;
+  font-variant-numeric: tabular-nums;
+}
+.tile-card tr.on td { background: var(--c-yellow); color: var(--ink); }
+.tile-card tr.on td:last-child { color: var(--ink); }
+.tile-card .actions { padding: .8cqw 1.4cqw 1.6cqw; gap: .9cqw; }
+.tile-card .actions .btn { font-size: 1.5cqw; padding: .7cqw .6cqw; }
+.tile-card .hint { color: #b9c6f5; }
+
+/* ======================= your properties: set collection ======================= */
+.portfolio { padding: 12px; }
+.sets { display: grid; gap: 10px; }
+.set {
+  position: relative; padding: 8px 9px 9px; border-radius: 14px; background: #0c1442; border: 2.5px solid var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .06), inset 5px 0 0 var(--g);
+}
+.set-head { display: flex; align-items: center; gap: 7px; padding-left: 4px; }
+.set-icon {
+  width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 15px; line-height: 1;
+  background: var(--ib); border: 2.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink);
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+.set-name {
+  flex: 1; min-width: 0; font-family: var(--font-game); font-size: 1rem; letter-spacing: .3px; line-height: 1.1; color: #fff;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.set-count {
+  flex: none; font-family: var(--font-game); font-size: .85rem; color: #dfe7ff; background: #2a3a85; border: 2px solid var(--ink);
+  border-radius: 8px; padding: 0 6px;
+}
+.set.full .set-count { background: var(--c-yellow); color: var(--ink); }
+.set.full { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .06), inset 5px 0 0 var(--g), 0 0 0 2px rgba(255, 203, 47, .55); }
+.set-pips { display: flex; gap: 4px; margin: 7px 0 8px 4px; }
+.set-pips i { flex: 1; height: 6px; border-radius: 99px; background: #233070; }
+.set-pips i.on { background: var(--g); box-shadow: 0 0 6px color-mix(in srgb, var(--g) 70%, transparent); }
+.deeds { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 4px; }
+.deed {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 5px; border-radius: 10px; cursor: pointer;
+  font-family: var(--font-ui); font-weight: 900; font-size: .9rem; color: var(--ink); background: #f4f1e6;
+  border: 2px solid var(--ink); border-top: 6px solid var(--g); box-shadow: 0 3px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.deed:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.deed:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.deed:focus-visible { outline: none; box-shadow: 0 3px 0 var(--ink), 0 0 0 4px rgba(255, 203, 47, .75); }
+.deed .d-bld { font-size: .8rem; font-weight: 900; }
+.deed.mortgaged { background: #9aa3bf; color: #3a4466; text-decoration: line-through; }
+.portfolio .empty { display: grid; justify-items: center; gap: 4px; padding: 10px 6px 4px; text-align: center; }
+.portfolio .empty-icon { font-size: 2.2rem; filter: drop-shadow(0 3px 0 var(--ink)); }
+.portfolio .empty p { margin: 0; color: #b9c6f5; font-weight: 800; line-height: 1.35; }
+
+/* ======================= dropdowns ======================= */
+select, .setting select, #trade-dialog select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  font-family: var(--font-game) !important; font-weight: 400 !important; letter-spacing: .4px; color: #fff;
+  padding: 8px 40px 9px 14px !important; border-radius: 12px !important;
+  background-color: #2a3a85 !important; border: 2.5px solid var(--ink) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23ffcb2f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 14px 10px !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), 0 4px 0 #141f4f, 0 4px 0 2.5px var(--ink);
+  transition: transform .08s, box-shadow .08s, filter .15s; margin-bottom: 6px;
+}
+select:hover { filter: brightness(1.1); transform: translateY(-1px); }
+select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), 0 4px 0 #141f4f, 0 4px 0 2.5px var(--ink), 0 0 0 6px rgba(255, 203, 47, .7);
+}
+select option { font-family: var(--font-ui); font-weight: 800; background: #15205a; color: #fff; }
+
+/* fit fixes */
+.tile-card .actions { display: flex; flex-wrap: wrap; }
+.tile-card .actions .btn { flex: 1 1 auto; font-size: 1.4cqw; padding: .7cqw 1cqw; white-space: nowrap; }
+.tile-card .actions .hint { flex-basis: 100%; }
+#portfolio, .portfolio { min-width: 0; }
+.sets { grid-template-columns: minmax(0, 1fr); }
+.set { min-width: 0; }
+.deed { max-width: 100%; }
+.deed .d-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.set-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.set-row { display: flex; align-items: center; gap: 8px; margin: 7px 0 8px 4px; }
+.set-row .set-pips { flex: 1; margin: 0; }
+.deed .d-name { white-space: normal; overflow: visible; text-overflow: clip; }
+.set-name { font-size: .88rem; overflow-wrap: normal; word-break: normal; }
+
+/* ======================= online lobby ======================= */
+.online-box, .online-room {
+  margin: 0 0 22px; padding: 14px 16px 12px; border-radius: 18px; text-align: left;
+  background: rgba(8, 14, 48, .55); border: 2.5px solid var(--ink);
+}
+.online-box h2, .online-room h2 {
+  display: inline-block; margin: 0 0 12px; font-family: var(--font-game); font-weight: 400; font-size: 1.1rem; letter-spacing: 1px;
+  color: var(--ink); background: var(--c-green); border: 2.5px solid var(--ink); border-radius: 10px; padding: 3px 12px;
+  box-shadow: 0 3px 0 var(--ink); transform: rotate(-1.5deg);
+}
+.online-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.online-row .or { font-weight: 900; color: #8ea2e8; text-transform: uppercase; font-size: .8rem; letter-spacing: 1px; }
+.code-input {
+  width: 8.5ch; font-family: var(--font-game); font-size: 1.3rem; letter-spacing: 4px; text-transform: uppercase; text-align: center; color: #fff;
+  padding: 7px 10px; border-radius: 12px; background: #0a1038; border: 2.5px solid var(--ink); margin-bottom: 8px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35);
+}
+.code-input::placeholder { color: #4b5b9c; letter-spacing: 3px; }
+.code-input:focus-visible { outline: none; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 4px rgba(255, 203, 47, .7); }
+.room-code { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.room-code .k { font-weight: 900; font-size: .8rem; letter-spacing: 1.2px; text-transform: uppercase; color: #8ea2e8; }
+.room-code .v {
+  font-family: var(--font-game); font-size: 2.2rem; letter-spacing: 8px; color: var(--c-yellow); text-shadow: 0 3px 0 var(--ink);
+  padding: 2px 14px 4px 20px; border-radius: 14px; background: #0a1038; border: 2.5px solid var(--ink);
+}
+.online-room .player-list li { min-height: 54px; }
+.online-room .seat-name { flex: 1; min-width: 0; font-family: var(--font-game); font-size: 1.05rem; color: #fff; }
+.online-room .gem { width: 34px; height: 34px; border: 3px solid var(--ink); }
+.online-room .gem b { font-family: var(--font-game); font-weight: 400; }
+.online-room > .btn.big { width: 100%; margin-top: 10px; font-size: 1.4rem; }
+#online-room:empty { display: none; }
+/* while in a room the local player list and start button step aside; house rules stay (read-only for guests) */
+body.in-room #online-box, body.in-room .players-section, body.in-room #start-local, body.in-room #resume { display: none; }
+body.in-room .lobby-grid { grid-template-columns: 1fr; }
+.setting :disabled, .setting :disabled + span { opacity: .55; cursor: not-allowed; }
+/* long state names (Maharashtra, Madhya Pradesh) fit the narrow left panel */
+.set-name { font-size: .8rem; letter-spacing: 0; }
+.set-head { gap: 6px; }
+.set-icon { width: 24px; height: 24px; font-size: 13px; }
+
+/* "Hide my IP address" switch in the online box */
+.online-box .privacy { display: flex; align-items: center; gap: 12px; margin: 4px 0 6px; cursor: pointer; }
+.online-box .privacy b { display: block; font-weight: 800; color: #fff; }
+.online-box .privacy small { display: block; font-size: .82rem; color: #9fb0ea; font-weight: 600; }
+.online-box .privacy .switch { display: inline-block; }
+.online-box [hidden] { display: none !important; }

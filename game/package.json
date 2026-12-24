@@ -1,0 +1,14 @@
+{
+  "name": "boomtown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Property-trading board game with bots, online rooms and an arcade UI (original implementation).",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "start:lan": "node serve.mjs --lan",
+    "test": "node --test tests/",
+    "test:rules": "node --test tests/engine.test.mjs tests/stats.test.mjs tests/simulation.test.mjs",
+    "test:ui": "node --test tests/ui.test.mjs"
+  }
+}

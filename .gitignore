@@ -1,0 +1,9 @@
+.browser-profile/
+node_modules/
+*.log
+
+# Local Netlify folder
+.netlify
+
+# Captured richup.io scripts, screenshots and session data: local reference only
+analysis/

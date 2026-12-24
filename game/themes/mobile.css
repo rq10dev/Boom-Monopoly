@@ -1,0 +1,127 @@
+/* Phone layout (≤ 760px). main.js moves #status/#controls into the fixed #mobile-bar, #feed into #mobile-log,
+   and #tile-card / #card-reveal to <body>, so everything here is sized in px/rem instead of board units. */
+
+.mobile-bar, .mobile-log { display: none; }
+
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  #game {
+    display: flex; flex-direction: column; gap: 10px; height: auto; min-height: 100dvh;
+    padding: 6px 6px calc(190px + env(safe-area-inset-bottom)) !important;
+  }
+  .stage-wrap { order: 0; display: block; }
+  .panel.right { order: 1; } .panel.left { order: 2; }
+  .panel { max-height: none !important; overflow: visible; }
+  .board-stage { width: calc(100vw - 12px) !important; max-width: 560px; margin: 0 auto; }
+  /* fixed / overlay children need a plain box above them */
+  .board, .panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .preview-bar { display: none; }
+  .ps-statusbar { display: none; }
+
+  /* ---------- log under the board ---------- */
+  .mobile-log { display: block; margin: 10px auto 0; max-width: 560px; }
+  .mobile-log .feed {
+    width: 100%; max-height: 150px; font-size: 13px; padding: 8px 10px; border-radius: 14px;
+    background: rgba(8, 14, 48, .65); border: 2.5px solid var(--ink, #0a0f2c);
+  }
+  .mobile-log .feed li { text-align: left; }
+  .mobile-log .feed li > span { padding: 2px 0; }
+
+  /* ---------- bottom action bar ---------- */
+  .mobile-bar {
+    display: grid; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #1d2b6e, #131c50); border-top: 3px solid var(--ink, #0a0f2c);
+    box-shadow: 0 -6px 0 rgba(5, 8, 30, .45); max-height: 70dvh; overflow: auto;
+  }
+  .mobile-bar .status { justify-content: center; font-size: 19px; min-height: 0; gap: 8px; text-shadow: 0 2px 0 var(--ink, #0a0f2c); }
+  .mobile-bar .status .gem { width: 26px !important; height: 26px !important; border-width: 2.5px; }
+  .mobile-bar .status .gem b { font-size: 13px !important; }
+  .mobile-bar .timer { width: 34px; height: 34px; font-size: 11px; }
+  .mobile-bar .controls { font-size: 15px; gap: 8px; min-height: 0; width: 100%; }
+  .mobile-bar .controls .btn { font-size: 15px; padding: 10px 16px; }
+  .mobile-bar .controls .btn.big { font-size: 18px; padding: 12px 26px; }
+  .mobile-bar .btn .key { display: none; }
+  .mobile-bar .thinking { font-size: 15px; justify-content: center; }
+  .mobile-bar .debt-note { font-size: 13px; }
+
+  /* auction inside the bar */
+  .mobile-bar .auction { width: 100% !important; padding: 12px; gap: 8px; border-radius: 18px; border-width: 3px !important; }
+  .mobile-bar .auction .a-label { font-size: 12px; padding: 2px 10px; border-width: 2px; border-radius: 8px; }
+  .mobile-bar .auction .a-tile { font-size: 22px; }
+  .mobile-bar .auction .a-list, .mobile-bar .auction .a-leader { font-size: 13px; }
+  .mobile-bar .auction .amount { font-size: 34px; }
+  .mobile-bar .auction .progress { height: 9px; border-width: 2px; }
+  .mobile-bar .auction .bidder { font-size: 16px; padding: 6px 8px; border-radius: 12px; }
+  .mobile-bar .auction .bidder .who { font-size: 16px; }
+  .mobile-bar .auction .bidder .btn { font-size: 15px; padding: 7px 10px; min-width: 0; }
+  .mobile-bar .auction .bidder .steps { gap: 6px; }
+
+  /* end of game inside the bar */
+  .mobile-bar .winner-screen { gap: 6px; }
+  .mobile-bar .winner-screen .trophy { font-size: 40px; }
+  .mobile-bar .winner-screen h2 { font-size: 22px; }
+
+  /* ---------- property card as a bottom sheet ---------- */
+  .tile-card {
+    position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important; bottom: 8px !important;
+    transform: none !important; width: auto !important; max-height: 78dvh; overflow: auto !important; z-index: 70 !important;
+    font-size: 15px !important; border-radius: 22px !important; border-width: 4px !important;
+  }
+  .tile-card header { padding: 12px 52px 12px 14px; column-gap: 12px; border-radius: 18px 18px 0 0; border-bottom-width: 3px; }
+  .tile-card header .emblem { width: 52px; height: 52px; font-size: 28px; border-width: 3px; }
+  .tile-card header h4 { font-size: 26px; }
+  .tile-card header small { font-size: 12px; padding: 2px 10px 2px 4px; margin-top: 4px; }
+  .tile-card header small .flag.big { width: 26px; height: 17px; }
+  .tile-card header small .flag.big span { font-size: 10px; }
+  .tile-card .close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 16px; border-width: 3px; }
+  .tile-card table { margin: 10px 12px 4px; width: calc(100% - 24px); border-spacing: 0 4px; }
+  .tile-card td { padding: 6px 10px; }
+  .tile-card td:first-child { border-radius: 10px 0 0 10px; }
+  .tile-card td:last-child { border-radius: 0 10px 10px 0; }
+  .tile-card .actions { padding: 8px 12px 14px; gap: 8px; }
+  .tile-card .actions .btn { font-size: 14px; padding: 9px 10px; }
+  .tile-card .hint { font-size: 13px; }
+
+  /* ---------- Fortune / Mystery card ---------- */
+  .card-reveal { position: fixed !important; left: 50% !important; top: 45% !important; width: min(88vw, 360px) !important; z-index: 80 !important; }
+  .card-reveal .inner { padding: 22px 20px; border-radius: 22px; border-width: 4px !important; }
+  .card-reveal .deck { font-size: 16px; }
+  .card-reveal .icon { font-size: 56px; margin: 8px 0 10px; }
+  .card-reveal p { font-size: 20px; }
+  .card-reveal .inner::after { font-size: 12px; margin-top: 14px; content: "Tap to continue"; }
+
+  /* ---------- lobby ---------- */
+  #lobby { padding: 20px 10px 32px; }
+  .hero .logo { font-size: 3.1rem; }
+  .lobby-card { padding: 18px 14px; border-radius: 22px; }
+  .lobby-grid { grid-template-columns: 1fr; gap: 18px; }
+  .lobby-card > .btn.big { width: 100%; font-size: 1.3rem; }
+
+  /* ---------- dialogs and results ---------- */
+  .dialog { width: calc(100vw - 16px) !important; max-height: 92dvh; }
+  #trade-dialog .dlg { padding: 18px 14px; }
+  #trade-dialog .cols { grid-template-columns: 1fr; }
+  .results { padding: 10px; align-items: start; }
+  .results-card { padding: 22px 12px 16px; margin-top: 30px; }
+  .results h2 { font-size: 1.6rem; }
+  .podium { gap: 6px; padding: 0; }
+  .podium .avatar { width: 48px; height: 48px; font-size: 1.3rem; }
+  .podium .p1 .avatar { width: 60px; height: 60px; font-size: 1.6rem; }
+  .podium .pname { font-size: 1rem; }
+  .podium .worth { font-size: .9rem; }
+  .podium .p1 .step { height: 80px; } .podium .p2 .step { height: 58px; } .podium .p3 .step { height: 44px; }
+  .fx-banner { width: calc(100vw - 32px); padding: 14px 16px; }
+  .fx-banner-title { font-size: 1.8rem; }
+}
+
+@media (max-width: 760px) {
+  /* the bar is only shown while a game is on screen */
+  body:not(.in-game) .mobile-bar { display: none; }
+  /* lobby rows fit the screen */
+  .player-list li { min-width: 0; gap: 8px; }
+  .player-list input[type=text] { min-width: 0; width: 100%; }
+  .player-list .chip { padding: 3px 6px; }
+  .setting { flex-wrap: wrap; }
+  .setting > div:first-child { flex: 1 1 180px; min-width: 0; }
+}

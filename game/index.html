@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Security policy: only this site's own scripts, styles and fonts; network only to this site and the PeerJS matchmaker.
+       If you set your own PEER_SERVER in src/net-config.js, add it to connect-src here and in vercel.json, _headers and security-headers.json. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#01030f">
+  <meta name="description" content="Boomtown: a fast property-trading board game for friends and bots.">
+  <title>Boomtown</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
+  <link rel="stylesheet" href="themes/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes/ps5.css">
+  <link rel="stylesheet" href="themes/arcade.css">
+  <link rel="stylesheet" href="themes/arcade-cards.css">
+  <link rel="stylesheet" href="themes/arcade-fx.css">
+  <link rel="stylesheet" href="themes/mobile.css">
+</head>
+<body>
+  <!-- ============ Lobby ============ -->
+  <section id="lobby" class="screen">
+    <div class="lobby-bg" aria-hidden="true"><span>🏠</span><span>💰</span><span>🎲</span><span>🏨</span><span>🔑</span><span>📈</span><span>🪙</span><span>🏗️</span></div>
+    <header class="hero">
+      <div class="hero-dice" aria-hidden="true"><div class="hero-die">⚄</div><div class="hero-die two">⚂</div></div>
+      <h1 class="logo">Boom<span>town</span></h1>
+      <p class="tagline">Buy the block. Build the skyline. Don't go broke.</p>
+    </header>
+    <div class="lobby-card">
+      <div id="resume"></div>
+      <div class="online-box" id="online-box">
+        <h2>Play online</h2>
+        <div class="online-row">
+          <button class="btn primary" data-lobby="online-create">Create room</button>
+          <span class="or">or</span>
+          <input id="join-code" class="code-input" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Room code">
+          <button class="btn" data-lobby="online-join">Join</button>
+        </div>
+        <label class="privacy" id="privacy-on" hidden><span class="switch"><input type="checkbox" id="hide-ip" checked><span></span></span>
+          <span><b>Hide my IP address</b><small>Connect through a relay so other players can't see your address. Turn off only if you can't connect.</small></span></label>
+        <p class="hint" id="privacy-off" hidden>Online games connect players' browsers directly, so players in a room can see each other's IP address. Only play with people you trust, or set up a relay (see README) to hide it.</p>
+        <p class="hint">You play as the first human player below. Friends open this same address and join with the code.</p>
+      </div>
+      <div id="online-room" class="online-room"></div>
+      <div class="lobby-grid">
+        <section class="players-section">
+          <h2>Players</h2>
+          <ul id="player-list" class="player-list"></ul>
+          <div class="row">
+            <button class="btn ghost" data-lobby="add-human">+ Human</button>
+            <button class="btn ghost" data-lobby="add-bot">+ Bot</button>
+          </div>
+          <p class="hint">2–8 players. Humans share this screen and take turns.</p>
+        </section>
+        <section>
+          <h2>House rules</h2>
+          <div id="settings" class="settings"></div>
+        </section>
+      </div>
+      <button class="btn primary big" id="start-local" data-lobby="start">Start game <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- ============ Game ============ -->
+  <section id="game" class="screen hidden">
+    <aside class="panel left">
+      <div class="brand-row">
+        <h1 class="logo small">Boom<span>town</span></h1>
+        <div class="icon-row">
+          <button class="icon-btn" data-act="toggle-sound" id="sound-btn" aria-label="Toggle sound">🔊</button>
+          <button class="icon-btn" data-act="open-rules" aria-label="How to play">❔</button>
+          <button class="icon-btn" data-act="to-lobby" aria-label="Back to lobby">⏏</button>
+        </div>
+      </div>
+      <div id="room-card"></div>
+      <div id="portfolio"></div>
+    </aside>
+
+    <main class="stage-wrap">
+      <div class="board-stage">
+        <div id="board" class="board">
+          <div class="center" id="center">
+            <div class="center-top">
+              <div id="status" class="status"></div>
+              <div class="dice" id="dice"></div>
+            </div>
+            <div id="controls" class="controls"></div>
+            <ol id="feed" class="feed" aria-live="polite"></ol>
+          </div>
+          <div class="tokens-layer" id="tokens"></div>
+          <div id="tile-card" class="tile-card hidden" role="dialog" aria-modal="false" aria-label="Property details"></div>
+          <div id="card-reveal" class="card-reveal hidden" role="button" tabindex="-1" aria-live="assertive"></div>
+        </div>
+      </div>
+      <div id="mobile-log" class="mobile-log" aria-label="Game log"></div>
+    </main>
+
+    <aside class="panel right">
+      <div id="players"></div>
+      <div id="trades"></div>
+    </aside>
+    <div id="mobile-bar" class="mobile-bar"></div>
+  </section>
+
+  <dialog id="trade-dialog" class="dialog"></dialog>
+  <dialog id="confirm-dialog" class="dialog small">
+    <form method="dialog" class="dlg">
+      <p id="confirm-text"></p>
+      <div class="row end">
+        <button class="btn ghost" value="no">Cancel</button>
+        <button class="btn danger" value="yes">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="rules-dialog" class="dialog">
+    <form method="dialog" class="dlg rules">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Roll and move.</b> Passing Launch pays ₹200. Landing exactly on it pays ₹300.</li>
+        <li><b>Buy</b> unowned places you land on. Others pay you rent when they land there.</li>
+        <li><b>Own a whole set</b> to build houses, then a hotel. Rent jumps with every building.</li>
+        <li><b>Doubles</b> give you another roll. Three in a row sends you to Lockup.</li>
+        <li><b>Lockup:</b> roll doubles, pay ₹50 bail, or use a pardon card. You're out after 3 tries.</li>
+        <li><b>Holiday</b> skips your next turn. <b>Busted!</b> sends you straight to Lockup.</li>
+        <li><b>Short on cash?</b> Sell buildings, mortgage, or sell to the bank. Unpaid rent becomes a debt.</li>
+        <li><b>Trade</b> properties, cash and pardon cards with anyone. The last player standing wins.</li>
+      </ul>
+      <p class="hint">Shortcuts: <kbd>Space</kbd> roll or end turn · <kbd>B</kbd> buy · <kbd>Esc</kbd> close.</p>
+      <div class="row end"><button class="btn primary" value="ok">Got it</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/ps5.js"></script>
+</body>
+</html>
